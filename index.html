@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação de Serviços – Pacheco Studio Graphic</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121938;
+    --muted: #9fb0d0;
+    --text: #e7ecf7;
+    --accent: #6aa1ff;
+    --accent-2: #8dd6ff;
+    --chip: #1c2550;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% -10%, #192457 0%, transparent 60%) , var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 24px auto 64px auto;
+    padding: 0 16px;
+  }
+  header.hero {
+    background: linear-gradient(180deg, rgba(106,161,255,0.15), rgba(141,214,255,0.12));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    backdrop-filter: blur(6px);
+  }
+  .hero h1 { margin: 0 0 6px 0; font-size: 1.4rem; letter-spacing: 0.2px; }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .meta .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .chip {
+    background: var(--chip);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  @media (min-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  section.card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge { background: var(--chip); border: 1px solid rgba(255,255,255,0.08); padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; color: var(--muted);}
+  ul.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  li.item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .price { font-weight: 600; color: #cfe4ff; }
+  .subtotal {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border: 1px dashed rgba(255,255,255,0.12);
+  }
+  .subtotal .label { color: var(--muted); }
+  .subtotal .value { font-size: 1.05rem; font-weight: 700; }
+  /* Final dashboards */
+  .dashboards { margin-top: 22px; display: grid; gap: 12px; }
+  .board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tile {
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .tile.warn { background: #2b1a00; color: var(--warn); }
+  .tile.ok { background: #042711; color: var(--ok); }
+  .mini { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mini .btn {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0e1534;
+    color: #cfe4ff;
+  }
+  footer {
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: grid; gap: 8px;
+  }
+  .pix {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0a1f13;
+    color: #b9ffda;
+    border: 1px solid rgba(34,197,94,0.4);
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .pix code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; }
+  .copy {
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #143b24;
+    border: 1px solid rgba(34,197,94,0.5);
+    color: #d1ffe8;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Apresentação de Serviços</h1>
+      <div class="meta">
+        <div class="row">
+          <span class="chip">MARCELO PACHECO MOTA - Pacheco Studio Graphic</span>
+          <span class="chip">CPF 022.598.702-36</span>
+        </div>
+        <div class="row">
+          <span class="chip">Cliente: TATIELE MELO</span>
+          <span class="chip">Período de execução: 07/07/2025 a 22/08/2025</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <section class="card">
+        <h2>Flyers Digitais <span class="badge">17 itens</span></h2>
+        <ul class="items">
+    <li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Festival Folclórico de Beruri – Programação 26/07</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Evento/Artistas</span><span class="price">R$ 80,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Buzinaço – Esquenta Recepção do Governador</span><span class="price">R$ 30,00</span></li><li class="item"><span>Recepção do Governador – Passeata #TBT</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Campanha Agosto Lilás – Convite Palestra</span><span class="price">R$ 30,00</span></li><li class="item"><span>Distribuição de Laranja e Farinha (PAA)</span><span class="price">R$ 30,00</span></li><li class="item"><span>Reconhecimento Servidor – Salário na Conta</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Redes Sociais – 14 Mil Seguidores</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li><li class="item"><span>Flyer Digital</span><span class="price">R$ 30,00</span></li>
+        </ul>
+        <div class="subtotal">
+          <span class="label">Subtotal com desconto</span>
+          <span class="value">R$ 392,00</span>
+        </div>
+      </section>
+    
+      <section class="card">
+        <h2>Impressos <span class="badge">5 itens</span></h2>
+        <ul class="items">
+    <li class="item"><span>impresso</span><span class="price">R$ 50,00</span></li><li class="item"><span>impresso</span><span class="price">R$ 50,00</span></li><li class="item"><span>Kit Panfleto, Blocos, Pastas e Caneta</span><span class="price">R$ 50,00</span></li><li class="item"><span>impresso</span><span class="price">R$ 50,00</span></li><li class="item"><span>impresso</span><span class="price">R$ 50,00</span></li>
+        </ul>
+        <div class="subtotal">
+          <span class="label">Subtotal com desconto</span>
+          <span class="value">R$ 175,00</span>
+        </div>
+      </section>
+    
+      <section class="card">
+        <h2>Motion Graphic – Social Media <span class="badge">6 itens</span></h2>
+        <ul class="items">
+    <li class="item"><span>Motion Graphic Social Media</span><span class="price">R$ 80,00</span></li><li class="item"><span>Motion Graphic Social Media – Festival Folclórico “FALTAM QUATRO DIAS”</span><span class="price">R$ 80,00</span></li><li class="item"><span>Motion Graphic Social Media – Festival Folclórico “FALTAM TRES DIAS”</span><span class="price">R$ 80,00</span></li><li class="item"><span>Motion Graphic Social Media</span><span class="price">R$ 80,00</span></li><li class="item"><span>Motion Graphic Social Media</span><span class="price">R$ 80,00</span></li><li class="item"><span>Motion Graphic Social Media – Festival Folclórico “HOJE”</span><span class="price">R$ 80,00</span></li>
+        </ul>
+        <div class="subtotal">
+          <span class="label">Subtotal com desconto</span>
+          <span class="value">R$ 336,00</span>
+        </div>
+      </section>
+    
+      <section class="card">
+        <h2>Motion Graphic – Telões de Alta Resolução <span class="badge">4 itens</span></h2>
+        <ul class="items">
+    <li class="item"><span>Festival Folclórico – Telões Laterais 2x7m</span><span class="price">R$ 150,00</span></li><li class="item"><span>Festival Folclórico – Telões Testeira 1x10m</span><span class="price">R$ 150,00</span></li><li class="item"><span>Motion Graphic Telões de Alta Resolução</span><span class="price">R$ 150,00</span></li><li class="item"><span>Unidade Evangélica de Beruri – Telões Testeira 1x10m</span><span class="price">R$ 150,00</span></li>
+        </ul>
+        <div class="subtotal">
+          <span class="label">Subtotal com desconto</span>
+          <span class="value">R$ 420,00</span>
+        </div>
+      </section>
+    
+    </div>
+
+    <div class="dashboards">
+      <div class="board">
+        <div class="tile warn">TOTAL BRUTO<br><span style="font-size:1.2rem">R$ 1.890,00</span></div>
+        <div class="tile ok">TOTAL COM DESCONTO<br><span style="font-size:1.2rem">R$ 1.323,00</span></div>
+      </div>
+      <div class="mini">
+        <span class="btn">Flyers Digitais</span>
+        <span class="btn">Impressos</span>
+        <span class="btn">Motion Graphic – Social Media</span>
+        <span class="btn">Motion Graphic – Telões de Alta Resolução</span>
+      </div>
+    </div>
+
+    <footer>
+      <div class="pix">
+        <strong>PIX:</strong>
+        <code id="pix">92994096989</code>
+        <button class="copy" onclick="navigator.clipboard.writeText('92994096989').then(()=>{this.innerText='Copiado!'})">Copiar</button>
+      </div>
+      <div>Documento gerado em 26/08/2025 00:49.</div>
+    </footer>
+  </div>
+</body>
+</html>
